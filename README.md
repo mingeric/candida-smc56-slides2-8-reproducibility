@@ -1,12 +1,12 @@
-# Reproduction package
+# Candida SMC5/6 slides 2-8: reproduction package
 
-This folder contains the source files, analysis code, result tables and run instructions used to check the deck. The analyses run from files inside this folder. Source-data retrieval is not needed after copying; environment setup downloads software packages unless Conda already has them cached.
+Everything needed to re-run the checks behind the deck is in this folder: inputs, analysis code, reference outputs and run notes. Nothing is fetched at run time apart from the Conda packages, so the folder works offline once the environment exists.
 
-The original visual assets embedded in slides 2, 5, 6, 7 and 8 are included under `figures/` and can be extracted byte-for-byte from the bundled source deck. They are not redrawn. See `FIGURES.md` and `FIGURE_MANIFEST.tsv`; the slide 7 image contains an older AUC that differs from the reproducible reanalysis.
+`figures/` holds the five slide images as they appear in `data/presentation_source.pptx`. `extract_original_visuals.py` pulls them out again and `FIGURE_MANIFEST.tsv` records their pixel sizes and SHA-256 values. The slide 7 image was drawn with an older AUC (0.705) than the rerun produces, and `FIGURES.md` says which number to cite.
 
-## Run on another computer
+## Running it on another machine
 
-Use Miniforge or Miniconda on macOS or Linux. On Windows, use WSL2. Open a terminal in this folder and run:
+Use Miniforge or Miniconda on macOS or Linux, or WSL2 on Windows. From this folder:
 
 ```bash
 conda env create -f environment.yml
@@ -16,27 +16,26 @@ python run_all.py
 python verify_package.py --results
 ```
 
-The first command creates a Python and R environment, including DESeq2, limma, edgeR, scikit-learn and the file readers. `run_all.py` checks source hashes before analysis, writes a fresh input manifest, and runs all bundled reanalyses. Results are written to `results/`. To repeat an already created environment, run `conda env update -f environment.yml --prune`.
+The environment file brings in DESeq2, limma, edgeR, scikit-learn, and the readers for xlsx, xls and pptx. `run_all.py` checks every input hash before it touches the data, then runs the analyses and rewrites `results/` and `INPUT_MANIFEST.tsv`. If the environment is already there, update it with `conda env update -f environment.yml --prune`.
 
-## What is in the folder
+## What is in here
 
-- `data/`: deposited count matrices, published workbook and article XML, genotype/MIC source files, sequence audit tables, the Xu 2007 supplement, and the original presentation.
-- `figures/`: unchanged embedded visual assets from slides 2, 5, 6, 7 and 8.
-- `extract_original_visuals.py`, `FIGURES.md`, `FIGURE_MANIFEST.tsv`: extraction code, source notes and image integrity records.
-- `*.py` and `*.R`: readable analysis scripts called by `run_all.py`.
-- `results/`: reference outputs from a completed run, including all-gene results and leave-one-patient-series-out predictions.
-- `METHODS.md`: data sources, processing, statistical models and findings for the included analyses.
-- `SOP.md`: setup, execution, output checks and recovery steps.
-- `DATA_SOURCES.tsv`, `SOURCE_CHECKSUMS.tsv`, `INPUT_MANIFEST.tsv`: source descriptions and file integrity records.
+- `data/`: deposited count matrices, the Ford 2015 workbook and article XML, genotype and MIC sheets, sequence audit tables, the Xu 2007 supplement, and the source deck.
+- `figures/`: the five embedded slide images, unchanged.
+- `extract_original_visuals.py`, `FIGURES.md`, `FIGURE_MANIFEST.tsv`: extraction code, plus the record of where each image came from.
+- `*.py` and `*.R`: the analysis scripts that `run_all.py` calls.
+- `results/`: outputs from the completed run, including the all-gene tables and the leave-one-series-out predictions.
+- `METHODS.md`, `SOP.md`: what each analysis does, and how to run and check it.
+- `DATA_SOURCES.tsv`, `SOURCE_CHECKSUMS.tsv`, `INPUT_MANIFEST.tsv`: accessions, hashes and the file inventory.
 
-Slide 2 translation checks are written to `results/slide2_translation_audit.tsv`. BLASTp results are written to `results/slide2_blastp_all_hits.tsv` and `results/slide2_blastp_best_hit.tsv`. Both use bundled sequence files, so they run without an online database. For slide 5, `recompute_gse133611_author.py` retests the six normalized WT replicates in the author workbook and reports BH-adjusted results across genes.
+Slide 2 output lands in `results/slide2_translation_audit.tsv` and the two BLAST tables. That search runs against the bundled FASTAs, so no online database is involved. The slide 5 author-workbook recheck is `recompute_gse133611_author.py`, which retests the six normalised WT replicates over 6,079 genes.
 
-## Slide 7 MIC prediction
+## Slide 7: the MIC model
 
-The earlier AUC of 0.705 came from a 31-isolate subset whose sample list and split record are not available. It is not presented as a reproduced result. Instead, the package assembles every isolate with both a published E-test MIC and a published driver-genotype record: 37 isolates from 10 patient series. It evaluates fixed random-forest and elastic-net logistic models by holding out each complete patient series. The new result is fully reproducible and keeps patient isolates together during validation.
+The 0.705 AUC on the slide came from a 31-isolate subset, and both the list of isolates and the split file are gone. Instead of chasing that number, the package takes every isolate that has both a published E-test MIC and a published driver genotype: 37 isolates from 10 patient series. Each patient series is held out whole in turn, and two fixed models are scored on the held-out isolates. Holding out whole series means isolates from one patient never sit on both sides of a split.
 
-The endpoint is a descriptive high-MIC threshold (E-test MIC >= 8 ug/mL), not a CLSI susceptibility category. Model performance is modest: random forest AUC 0.551; elastic-net logistic AUC 0.286. Patient-cluster bootstrap intervals and per-isolate out-of-fold predictions are in `results/PRJNA257929_LOSO_metrics.tsv` and `results/PRJNA257929_leave_one_series_out_predictions.tsv`.
+The endpoint is MIC >= 8 ug/mL, a cut used for description here; it is not a CLSI susceptibility category. Model performance is weak: AUC 0.551 for the random forest and 0.286 for elastic-net logistic regression. Patient-cluster bootstrap intervals and the per-isolate out-of-fold predictions are in `results/PRJNA257929_LOSO_metrics.tsv` and `results/PRJNA257929_leave_one_series_out_predictions.tsv`.
 
-## Input provenance
+## Where the inputs came from
 
-Primary-source records are included so the package can run offline. Public identifiers and article citations are listed in `DATA_SOURCES.tsv`; known source label differences are explicit in `data/clinical_isolates/Ford2015_strain_crosswalk.tsv`. A SHA-256 mismatch stops the run before analysis. Do not edit files under `data/` unless you also document the change and regenerate the checksum ledger.
+Primary records are bundled so the package runs without a network. Accessions and citations are in `DATA_SOURCES.tsv`. Eight source labels differ between the article table and the genotype workbook; `data/clinical_isolates/Ford2015_strain_crosswalk.tsv` resolves each one. A SHA-256 mismatch stops the run before any analysis. If you change a file under `data/`, say why and regenerate the checksum ledger, or the next run will fail.

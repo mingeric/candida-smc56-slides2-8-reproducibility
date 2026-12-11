@@ -1,6 +1,6 @@
 # Candida SMC5/6, slides 2-8
 
-This folder exists so someone else can rerun what the slides claim without emailing us for files. The inputs, the code and one set of outputs are all here. Once the Conda environment is built it runs offline.
+The inputs, the code and one set of outputs are all here. Once the Conda environment is built it runs offline.
 
 One thing trips people up: the five pictures in `figures/` are the images embedded in `data/presentation_source.pptx`, cut out byte for byte. We did not regenerate them from the data. So they show what the deck showed, and the slide 7 image still carries the old AUC of 0.705, while the rerun in this folder gives 0.551. `FIGURES.md` goes through that. If you need the reproducible metric, take it from `results/PRJNA257929_LOSO_metrics.tsv`.
 

@@ -1,0 +1,9 @@
+patient_series	workbook_sample_id	article_table_strain	basis
+14	2240	2440	The source workbook label differs from article Table 1 and BioSample SAMN02980802; both records identify strain 2440 collected 1996-01-03.
+42	TP3731	3731	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 3731.
+42	TP3733	3733	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 3733.
+43	TP1649	1649	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 1649.
+43	TP3034	3034	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 3034.
+59	TP3917	3917	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 3917.
+59	TP4617	4617	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 4617.
+59	TP4639	4639	TP prefix occurs in genotype workbook header; article Table 1 and BioSample use strain 4639.

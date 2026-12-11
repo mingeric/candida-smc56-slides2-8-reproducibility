@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<RecordSet><DocumentSummary uid="257929">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA257929" archive="NCBI" id="257929"/>
+            <LocalID>bp0</LocalID>
+        </ProjectID>
+        <ProjectDescr>
+            <Name>Candida albicans</Name>
+            <Title>The evolution of gradual acquisition of drug resistance in clinical isolates of Candida albicans</Title>
+            <Description>To study the evolution of azole resistance in Candida albicans, we analyzed 43 isolates from 11 HIV-infected patients with oralpharyngeal candidiasis.</Description>
+            <Relevance>
+                <Medical>yes</Medical>
+            </Relevance>
+            <LocusTagPrefix>JO16</LocusTagPrefix>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eMultiisolate">
+                    <Organism species="5476" taxID="5476">
+                        <OrganismName>Candida albicans</OrganismName>
+                        <Supergroup>eEukaryotes</Supergroup>
+                    </Organism>
+                </Target>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eSequence"/>
+                    <Data data_type="eAnalysis"/>
+                    <Data data_type="eVariation"/>
+                </Objectives>
+                <IntendedDataTypeSet>
+                    <DataType>genome sequencing</DataType>
+                </IntendedDataTypeSet>
+                <ProjectDataTypeSet>
+                    <DataType>genome sequencing</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission last_update="2014-08-10" submission_id="SUB467702" submitted="2014-08-10">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization role="owner" type="institute">
+                <Name>Broad Institute</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Access>public</Access>
+        </Description>
+        <Action action_id="SUB467702-bp0"/>
+    </Submission>
+</DocumentSummary>
+
+</RecordSet>

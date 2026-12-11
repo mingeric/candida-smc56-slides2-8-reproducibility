@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Candida_SMC56_Slides_2-8.zip
+.Rhistory
+.RData

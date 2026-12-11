@@ -1,0 +1,12 @@
+item	value	source	status
+BioSamples in PRJNA257929 deposit	42	PRJNA257929_samples.tsv, retrieved from NCBI BioSample	VERIFIED
+Isolates described in Ford et al. Table 1	43	Ford_2015_article.xml, tbl1	VERIFIED
+MIC-bearing isolates in Table 1	37	Rows with nonempty E-test MIC field	VERIFIED
+Table 1 rows with missing MIC	6	Rows with blank E-test MIC field; excluded without imputation	VERIFIED
+Patient series with genotype tabs	10	Ford_2015_Fig5_source_data.xlsx, (b) Patient tabs	VERIFIED
+MIC-bearing isolates matched to genotype calls	37	Article table and patient workbook joined by series and strain after explicit crosswalk	VERIFIED
+Source label aliases requiring crosswalk	8	Ford2015_strain_crosswalk.tsv	VERIFIED
+Historical analysis cohort	31 isolates from 9 patient series	Ford article manuscript/figure legend (textual description)	TEXTUAL_ONLY
+Historical 0.705 AUC reproducible	No	Historical subset membership, model settings and split registry absent	NOT_REPRODUCIBLE; superseded by complete-source cohort rerun
+Full-source patient-series-held-out analysis	37 isolates across 10 series	recompute_prjna257929_mic.py; full out-of-fold table in results/	REPRODUCED
+Threshold used for current binary endpoint	E-test MIC >=8 ug/mL, descriptive only	Predefined by package analysis; not a CLSI susceptibility category	REPRODUCED

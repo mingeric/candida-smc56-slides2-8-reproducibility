@@ -1,0 +1,19 @@
+name: candida-analysis
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - lxml
+  - openpyxl
+  - biopython
+  - xlrd
+  - r-base>=4.3
+  - bioconductor-deseq2
+  - bioconductor-limma
+  - bioconductor-edger
+  - blast

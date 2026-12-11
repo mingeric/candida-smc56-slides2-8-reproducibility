@@ -1,0 +1,3 @@
+model	n_isolates	n_patient_series	n_high_mic	n_low_mic	pooled_leave_one_series_out_auc	patient_cluster_bootstrap_95ci_low	patient_cluster_bootstrap_95ci_high	bootstrap_valid_draws
+elastic_net_logistic	37	10	14	23	0.28571428571428575	0.023809523809523798	0.4609523809523809	5000
+random_forest	37	10	14	23	0.5512422360248447	0.23212632275132275	0.665404277739804	5000

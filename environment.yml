@@ -12,6 +12,8 @@ dependencies:
   - openpyxl
   - biopython
   - xlrd
+  - python-pptx
+  - pillow
   - r-base>=4.3
   - bioconductor-deseq2
   - bioconductor-limma

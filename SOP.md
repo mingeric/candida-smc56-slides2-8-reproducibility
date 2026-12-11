@@ -11,7 +11,7 @@
    conda activate candida-analysis
    ```
 
-The environment file specifies Python and R packages, including DESeq2, limma and edgeR. No external download is needed for the analyses after environment setup.
+The environment file specifies Python and R packages, including DESeq2, limma, edgeR and PowerPoint image extraction. No external data download is needed after environment setup.
 
 ## Run and check
 
@@ -23,7 +23,7 @@ python verify_package.py --results
 
 The first check confirms that every file under `data/` is present and matches its SHA-256 entry. `run_all.py` stops before analysis if any input differs. It then checks slide 2 translations and reference similarities, reruns both slide 5 analyses, the GSE194223 factorial model, the GSE159545 interaction model, and the Ford et al. MIC/genotype cohort analysis. Outputs are written to `results/`; the run manifest is refreshed at `INPUT_MANIFEST.tsv`.
 
-The final check verifies source hashes, the slide map, output files, query coverage, row counts, patient-series coverage and model metric records. Slide 2 BLAST output includes all reported local alignments and the top hit for each of eight project proteins. Retain the terminal output with the delivered package when recording a run on a new machine.
+The final check verifies source hashes, the slide map, output files, query coverage, row counts, patient-series coverage, model metric records and the five embedded visual files. The visuals are extracted unchanged; they are not recalculated plots. Slide 2 BLAST output includes all reported local alignments and the top hit for each of eight project proteins. Retain the terminal output with the delivered package when recording a run on a new machine.
 
 ## Expected slide 7 MIC outputs
 
@@ -40,4 +40,6 @@ If matching fails, inspect `Ford2015_strain_crosswalk.tsv` before changing code.
 
 ## Scope
 
-This procedure reproduces analyses for the data-backed findings on slides 2-8. Slide 4 records are documentary. The package does not claim that historical slide values with missing original code or input data were recalculated; those are identified in `METHODS.md` so a rerun does not quietly substitute a different result.
+This procedure reproduces the bundled analyses and extracts the included slide visuals. Historical values whose original code or input data are unavailable remain identified as historical in `METHODS.md`.
+
+For the visual files specifically, only slides 2, 5, 6, 7 and 8 are included. The slide 7 image preserves the value shown in the source deck (AUC 0.705); the rerun value is 0.551. These are kept separate in the image manifest and result table.

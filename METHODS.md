@@ -1,4 +1,4 @@
-# Methods and findings for slides 2-8
+# Methods and findings
 
 The source files, exact accessions and checksums are listed in `DATA_SOURCES.tsv` and `SOURCE_CHECKSUMS.tsv`. `run_all.py` reruns the analyses that use bundled raw data. The tables that were already derived from sequence or literature audits are included with their source notes.
 
@@ -7,10 +7,6 @@ The source files, exact accessions and checksums are listed in `DATA_SOURCES.tsv
 The eight coding sequences were extracted from two project SnapGene records at the coordinates listed in `data/identity/Ca_sequence_provenance_validation.tsv`. `recompute_slide2_sequence_qc.py` translates each CDS with the standard code and confirms an exact match to the supplied protein FASTA. It then translates with *C. albicans* code 12 and checks that every change is a CTG codon read as serine rather than leucine. The script also records lengths and SHA-256 hashes. Assembly 22 identifiers are mapped in `data/identity/CANDIDA_A22_ORF19_CROSSWALK.tsv`.
 
 The bundled profile scan supports SMC5, SMC6 and NSE1-NSE4 through their expected Pfam domains. Neither candidate-labelled protein has a reported hit to PF08691 (Nse5/Nse6 family) or the other six profiles at E <= 10. The archived profile table is included as evidence. To make a comparable sequence check runnable from the package, `recompute_slide2_blast.py` builds a local BLAST database from four curated UniProt references (S. cerevisiae and S. pombe Nse5/Nse6) and searches all eight project proteins with SEG masking. The output reports identity, alignment length, query coverage, E-value and bit score. Candidate best matches are short and weak (CaNSE5: 12 aa, 1.75% query coverage, E=0.22; CaNSE6: 85 aa, 16.1% coverage, E=4.5), so neither is supported as an Nse5/Nse6 ortholog by this comparison. The old 6.0 and -1.6 slide bitscores used an unarchived database and command and are not claimed as reproduced; the packaged BLAST comparison replaces them with an explicit, repeatable test.
-
-## Slide 4: construct record
-
-The deck documents construct names and experimental stages. This is a source-record review, not an expression analysis. A band near a predicted molecular mass does not establish identity; immunodetection or peptide mass spectrometry would be needed. No purified, identified complex is reported in the deck. `SOP.md` describes the sequence and experimental records needed to assess such claims.
 
 ## Slide 5: oxidative-stress transcript changes
 

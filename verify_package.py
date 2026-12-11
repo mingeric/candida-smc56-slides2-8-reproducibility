@@ -28,6 +28,7 @@ def main() -> None:
                 "recompute_slide2_blast.py", "recompute_slide2_sequence_qc.py",
                 "recompute_gse133611_author.py",
                 "reanalyze_GSE194223_factorial.R", "reanalyze_GSE159545_interaction.R",
+                "extract_original_visuals.py", "FIGURES.md", "FIGURE_MANIFEST.tsv",
                 "METHODS.md", "SOP.md", "README.md", "PAGE_METHODS.tsv", "DATA_SOURCES.tsv"]
     for name in required:
         if not (ROOT / name).is_file():
@@ -44,7 +45,7 @@ def main() -> None:
             raise SystemExit(f"Checksum mismatch: {relative}")
 
     pages = list(csv.DictReader((ROOT / "PAGE_METHODS.tsv").open(), delimiter="\t"))
-    if [row["slide"] for row in pages] != ["2", "4", "5", "6", "7", "8"]:
+    if [row["slide"] for row in pages] != ["2", "5", "6", "7", "8"]:
         raise SystemExit("Slide map is incomplete or out of order")
 
     if args.results:
@@ -57,6 +58,26 @@ def main() -> None:
         for name in expected:
             if not (ROOT / "results" / name).is_file():
                 raise SystemExit(f"Missing result from full run: {name}")
+        figures = list(csv.DictReader((ROOT / "FIGURE_MANIFEST.tsv").open(), delimiter="\t"))
+        if [row["slide"] for row in figures] != ["2", "5", "6", "7", "8"]:
+            raise SystemExit("Expected unchanged source visuals for slides 2, 5, 6, 7 and 8 only")
+        expected_pngs = {f"slide_{slide}_original.png" for slide in (2, 5, 6, 7, 8)}
+        actual_pngs = {path.name for path in (ROOT / "figures").glob("*.png")}
+        if actual_pngs != expected_pngs:
+            raise SystemExit(f"Unexpected visual files: {sorted(actual_pngs ^ expected_pngs)}")
+        from pptx import Presentation
+        deck = Presentation(str(ROOT / "data/presentation_source.pptx"))
+        for row in figures:
+            path = ROOT / row["file"]
+            if not path.is_file() or sha256(path) != row["sha256"]:
+                raise SystemExit(f"Extracted figure is missing or changed: {row['file']}")
+            pictures = [shape.image for shape in deck.slides[int(row["slide"]) - 1].shapes
+                        if shape.shape_type == 13]
+            if len(pictures) != 1 or pictures[0].blob != path.read_bytes():
+                raise SystemExit(f"Figure is not byte-identical to source slide {row['slide']}")
+        slide7 = next(row for row in figures if row["slide"] == "7")
+        if "AUC 0.705" not in slide7["note"] or "AUC 0.551" not in slide7["note"]:
+            raise SystemExit("Slide 7 original/reanalysis discrepancy is not recorded")
         cohort = pd.read_csv(ROOT / "results/PRJNA257929_MIC_cohort.tsv", sep="\t")
         matrix = pd.read_csv(ROOT / "results/PRJNA257929_driver_genotype_matrix.tsv", sep="\t")
         pred = pd.read_csv(ROOT / "results/PRJNA257929_leave_one_series_out_predictions.tsv", sep="\t")
@@ -87,6 +108,11 @@ def main() -> None:
             raise SystemExit("Expected one out-of-fold prediction per isolate for each model")
         if set(metrics.model) != {"random_forest", "elastic_net_logistic"} or set(metrics.n_isolates) != {37}:
             raise SystemExit("Unexpected MIC model metric table")
+        expected_auc = {"random_forest": 0.551242, "elastic_net_logistic": 0.285714}
+        observed_auc = metrics.set_index("model")["pooled_leave_one_series_out_auc"]
+        for model, expected in expected_auc.items():
+            if abs(float(observed_auc[model]) - expected) > 0.005:
+                raise SystemExit(f"Unexpected leave-one-series-out AUC for {model}")
 
     stage = "source and result" if args.results else "source"
     print(f"Package OK: {len(ledger)} input files match; slide map and {stage} checks passed.")

@@ -1,6 +1,8 @@
-# Reproduction package for slides 2-8
+# Reproduction package
 
 This folder contains the source files, analysis code, result tables and run instructions used to check the deck. The analyses run from files inside this folder. Source-data retrieval is not needed after copying; environment setup downloads software packages unless Conda already has them cached.
+
+The original visual assets embedded in slides 2, 5, 6, 7 and 8 are included under `figures/` and can be extracted byte-for-byte from the bundled source deck. They are not redrawn. See `FIGURES.md` and `FIGURE_MANIFEST.tsv`; the slide 7 image contains an older AUC that differs from the reproducible reanalysis.
 
 ## Run on another computer
 
@@ -18,10 +20,12 @@ The first command creates a Python and R environment, including DESeq2, limma, e
 
 ## What is in the folder
 
-- `data/`: deposited count matrices, published workbook and article XML, genotype/MIC source files, sequence audit tables, and the Xu 2007 supplement.
+- `data/`: deposited count matrices, published workbook and article XML, genotype/MIC source files, sequence audit tables, the Xu 2007 supplement, and the original presentation.
+- `figures/`: unchanged embedded visual assets from slides 2, 5, 6, 7 and 8.
+- `extract_original_visuals.py`, `FIGURES.md`, `FIGURE_MANIFEST.tsv`: extraction code, source notes and image integrity records.
 - `*.py` and `*.R`: readable analysis scripts called by `run_all.py`.
 - `results/`: reference outputs from a completed run, including all-gene results and leave-one-patient-series-out predictions.
-- `METHODS.md`: data sources, processing, statistical models and findings by slide.
+- `METHODS.md`: data sources, processing, statistical models and findings for the included analyses.
 - `SOP.md`: setup, execution, output checks and recovery steps.
 - `DATA_SOURCES.tsv`, `SOURCE_CHECKSUMS.tsv`, `INPUT_MANIFEST.tsv`: source descriptions and file integrity records.
 

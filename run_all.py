@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the bundled analyses for slides 2-8."""
+"""Recompute the bundled analyses and extract the included slide visuals."""
 from __future__ import annotations
 
 import csv
@@ -14,6 +14,7 @@ OUT = ROOT / "results"
 
 # Slide number, path under data/, for the inventory written after the run.
 FILES = [
+    ("2,5,6,7,8", "presentation_source.pptx"),
     (2, "identity/Ca_verified_hmmscan.tsv"),
     (2, "identity/CANDIDA_A22_ORF19_CROSSWALK.tsv"),
     (2, "identity/Ca_sequence_provenance_validation.tsv"),
@@ -143,6 +144,8 @@ def main() -> None:
          "--outdir", str(OUT)],
         check=True,
     )
+    print("Extracting the original embedded visual assets from the source presentation...")
+    subprocess.run([sys.executable, str(ROOT / "extract_original_visuals.py")], check=True)
     print(f"Input manifest: {ROOT / 'INPUT_MANIFEST.tsv'}")
     print(f"Results: {OUT}")
 
